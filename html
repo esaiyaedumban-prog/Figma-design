@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Saveetha Registration</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vollkorn+SC:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============ SCREEN 1 : REGISTER ============ -->
+  <main class="screen screen-1" id="screen1">
+
+    <header class="brand">
+      <img class="brand-logo" src="images/logo.png" alt="Saveetha Engineering College logo">
+      <img class="brand-name" src="images/college-name.png" alt="Saveetha Engineering College - Autonomous">
+    </header>
+
+    <section class="hero">
+      <img class="campus" src="images/campus.jpg" alt="Saveetha campus building">
+
+      <div class="welcome">
+        <svg viewBox="0 0 200 200" class="welcome-arc" aria-hidden="true">
+          <defs>
+            <path id="arc" d="M 18 105 A 82 82 0 0 1 182 105"/>
+          </defs>
+          <text>
+            <textPath href="#arc" startOffset="50%" text-anchor="middle">WELCOME TO SAVEETHA🤟❤️</textPath>
+          </text>
+        </svg>
+        <img class="welcome-img" src="images/students.png" alt="Graduating students">
+      </div>
+    </section>
+
+    <form class="form" id="registerForm">
+      <label class="row">
+        <span class="label">Student Name:</span>
+        <input class="field f1" type="text" name="studentName" required>
+      </label>
+
+      <label class="row">
+        <span class="label">Reference No.:</span>
+        <input class="field f2" type="text" name="refNo" required>
+      </label>
+
+      <label class="row">
+        <span class="label label-right">password:</span>
+        <input class="field f3" type="password" name="password" required>
+      </label>
+
+      <button class="btn-register" type="submit"><span>REGISTER</span></button>
+    </form>
+  </main>
+
+  <!-- ============ SCREEN 2 : DETAILS ============ -->
+  <main class="screen screen-2" id="screen2" hidden>
+    <h1 class="title">DETAILS</h1>
+
+    <form class="form2" id="detailsForm">
+      <label class="row2">
+        <span class="label2">YEAR:</span>
+        <input class="field2" type="text" name="year" required>
+      </label>
+
+      <label class="row2">
+        <span class="label2">DEPARTMENT:</span>
+        <input class="field2" type="text" name="department" required>
+      </label>
+
+      <label class="row2">
+        <span class="label2">EMAIL ID:</span>
+        <input class="field2" type="email" name="email" required>
+      </label>
+
+      <label class="row2">
+        <span class="label2 address">Address:</span>
+        <input class="field2" type="text" name="address" required>
+      </label>
+
+      <label class="row2">
+        <span class="label2">PHONE NO.:</span>
+        <input class="field2" type="tel" name="phone" required>
+      </label>
+
+      <button class="btn-submit" type="submit">Submit</button>
+    </form>
+
+    <p class="success" id="success" hidden>SUCCESSFULLY REGISTER ☺️</p>
+  </main>
+
+  <script>
+    // Register -> Details
+    document.getElementById('registerForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('screen1').hidden = true;
+      document.getElementById('screen2').hidden = false;
+      window.scrollTo(0, 0);
+    });
+
+    // Submit -> Success message
+    document.getElementById('detailsForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      document.getElementById('success').hidden = false;
+    });
+  </script>
+</body>
+</html>
